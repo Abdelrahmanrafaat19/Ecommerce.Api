@@ -18,7 +18,7 @@ namespace Ecommerce.infrastructure.Repostory
         public IGenericRpeo<TEntity, TKey> GetRepositor<TEntity, TKey>()
             where TEntity : BaseEntity<TKey>
         {
-            var typeName = typeof(TEntity).Name;
+            var typeName = typeof(TEntity).Name; 
 
             if (_Repos.TryGetValue(typeName, out object OldRepos))
                 return (IGenericRpeo<TEntity, TKey>)OldRepos;

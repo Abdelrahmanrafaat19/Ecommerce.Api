@@ -15,7 +15,8 @@ namespace Ecommerce.Application.Profiles
         {
             CreateMap<Product, ProductDtos>()
                 .ForMember(dest => dest.BrandName, option => option.MapFrom(src => src.Brand.Name))
-                .ForMember(dest=>dest.TypeName,option=>option.MapFrom(src=>src.Type.Name));
+                .ForMember(dest=>dest.TypeName,option=>option.MapFrom(src=>src.Type.Name))
+                .ForMember(dect => dect.PictureUrl, option => option.MapFrom<PictureUrlResolver>());
             CreateMap<Brand, BrandDtos>();
             CreateMap<ProductType, TypeDtos>();
         }

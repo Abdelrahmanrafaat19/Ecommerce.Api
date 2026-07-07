@@ -11,7 +11,7 @@ namespace Ecommerce.Application.contracts
 {
     public interface IProductService 
     {
-        public Task<Result<IReadOnlyList<ProductDtos>>> GetAllProductAsync(CancellationToken cancelToken = default);
+        public Task<Result<IReadOnlyList<ProductDtos>>> GetAllProductAsync(int? typeId, int? brandId,string? nameOfProduct,CancellationToken cancelToken = default);
         public Task<Result<IReadOnlyList<BrandDtos>>> GetAllProductBrandsAsync(CancellationToken cancelToken = default);
         public Task<Result<IReadOnlyList<TypeDtos>>> GetAllProductTypesAsync(CancellationToken cancelToken=default);
         public Task<Result<ProductDtos>> GetProductByIdAsync(int id, CancellationToken cancelToken = default);

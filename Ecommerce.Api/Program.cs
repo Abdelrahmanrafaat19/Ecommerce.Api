@@ -5,6 +5,8 @@ using Ecommerce.Application.Profiles;
 using Ecommerce.infrastructure;
 using Ecommerce.infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
+using System.Net.NetworkInformation;
 using System.Threading.Tasks;
 
 namespace Ecommerce.Api
@@ -20,21 +22,26 @@ namespace Ecommerce.Api
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
-           builder.Services.AddInFrastructureService(builder.Configuration);
+            builder.Services.AddInFrastructureService(builder.Configuration);
             builder.Services.AddApplicationServiceRegistration();
-
+            builder.Services.Configure<UrlSetting>(builder.Configuration.GetSection("UrlSetting"));
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
           await  app.MigrationAndSeedAsync();
             // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
+             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
 
-
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                FileProvider = new PhysicalFileProvider(Path.Combine(builder.Environment.ContentRootPath, "Files")),
+                RequestPath = "/Files"
+            }
+            );
             app.UseHttpsRedirection();
 
             app.UseAuthorization();

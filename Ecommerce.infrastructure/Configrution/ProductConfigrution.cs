@@ -32,6 +32,8 @@ namespace Ecommerce.infrastructure.Configrution
             builder.Property(p => p.PictureUrl)
                 .IsRequired()
                 .HasMaxLength(500);
+
+            builder.HasQueryFilter(p => p.IsDeleted==false);
             //builder.HasOne(p => p.Brand)
             //   .WithMany(b => b.Products)
             //   .HasForeignKey(p => p.BrandId)

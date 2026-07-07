@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Ecommerce.Domain.Contracts;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Ecommerce.Domain.Entities
 {
-    public class Product : BaseEntity<int>
+    public class Product : BaseEntity<int> , ISoftDeletable
     {
         
         public string Name { get; set; } = default!;
@@ -20,5 +21,7 @@ namespace Ecommerce.Domain.Entities
         [ForeignKey("Type")]
         public int TypeId { get; set; }
         public ProductType Type { get; set; } = default!;
+        public bool IsDeleted { get ; set ; }
+        public DateTime? DeletedAtUtc { get ; set ; }
     }
 }

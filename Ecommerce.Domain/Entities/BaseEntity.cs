@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Ecommerce.Domain.Entities
 {
-    public class BaseEntity<Tkey>
+    public class BaseEntity<Tkey> 
     {
         public Tkey Id { get; set; }
         

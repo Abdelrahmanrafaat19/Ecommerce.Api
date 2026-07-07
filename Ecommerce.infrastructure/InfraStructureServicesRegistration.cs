@@ -2,6 +2,7 @@
 using Ecommerce.Application.Services;
 using Ecommerce.Domain.Contracts;
 using Ecommerce.infrastructure.Data;
+using Ecommerce.infrastructure.Inspectors;
 using Ecommerce.infrastructure.Repostory;
 using Ecommerce.infrastructure.seeding;
 using Microsoft.EntityFrameworkCore;
@@ -19,9 +20,10 @@ namespace Ecommerce.infrastructure
     {
         public static IServiceCollection AddInFrastructureService(this IServiceCollection services, IConfiguration configuration)
         {
-            services.AddDbContext<StoreDbContext>(opetion => opetion.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+            services.AddDbContext<StoreDbContext>(opetion => opetion.UseSqlServer(configuration.GetConnectionString("DefaultConnection")).AddInterceptors(new SoftDeleteInspector()));
             services.AddScoped<IDataSeeder, CataLogDataSeeder>();
             services.AddScoped<IUniteWork, UniteOfWork>();
+            
             return services; 
              
         }

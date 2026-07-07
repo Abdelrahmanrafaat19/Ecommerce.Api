@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Ecommerce.Application.BaseSpecifications;
 using Ecommerce.Application.common.Results;
 using Ecommerce.Application.contracts;
 using Ecommerce.Application.Dtos.ProductDtos;
@@ -29,12 +30,15 @@ namespace Ecommerce.Application.Services
             throw new NotImplementedException();
         }
 
-        public async Task<Result<IReadOnlyList<ProductDtos>>> GetAllProductAsync(CancellationToken cancelToken = default)
+        public async Task<Result<IReadOnlyList<ProductDtos>>> GetAllProductAsync(int? typeId,int? brandId,string? nameOfProduct,CancellationToken cancelToken = default)
         {
-            var products= await _unitwork.GetRepositor<Product,int>().GetAllAsync(cancelToken);
+            var spacificat = new ProductSpecification(typeId:typeId,brandId:brandId,nameOfProduct:nameOfProduct);
+
+            var products = await _unitwork.GetRepositor<Product,int>().GetAllSpecificterAsync(spacificat, cancelToken);
             var mappedProducts= _mapper.Map< IReadOnlyList<ProductDtos>>(products);
             return Result<IReadOnlyList<ProductDtos>>.Success(mappedProducts);
         }
+
 
         public async Task<Result<IReadOnlyList<BrandDtos>>> GetAllProductBrandsAsync(CancellationToken cancelToken = default)
         {
@@ -52,7 +56,9 @@ namespace Ecommerce.Application.Services
 
         public async Task<Result<ProductDtos>> GetProductByIdAsync(int id, CancellationToken cancelToken = default)
         {
-            var productById=await _unitwork.GetRepositor<Product,int>().GetById(id, cancelToken);
+            var spacificat = new ProductSpecification(id);
+
+            var productById =await _unitwork.GetRepositor<Product,int>().GetByIdSpecification(spacificat, cancelToken);
             var mappedProduct=_mapper.Map<ProductDtos>(productById);
             return Result<ProductDtos>.Success(mappedProduct);
         }

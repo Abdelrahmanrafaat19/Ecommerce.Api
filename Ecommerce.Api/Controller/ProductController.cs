@@ -9,9 +9,9 @@ namespace Ecommerce.Api.Controller
     [ApiController]
     public class ProductController(IProductService productService) : ApiBaseController
     {
-        public async Task<ActionResult<IReadOnlyList<ProductDtos>>> GetAllProducts(CancellationToken token = default)
+        public async Task<ActionResult<IReadOnlyList<ProductDtos>>> GetAllProducts(int? typeId,int? brandId,string? nameOfProduct ,CancellationToken token = default)
         {
-            var product = await productService.GetAllProductAsync(token);
+            var product = await productService.GetAllProductAsync(typeId,brandId, nameOfProduct, token);
             var result = ToActionResult(product);
             return result;
 
@@ -31,6 +31,13 @@ namespace Ecommerce.Api.Controller
             var result = ToActionResult(types);
             return result;
 
+        }
+        [HttpGet("{id}")]
+        public async Task<ActionResult<ProductDtos>> GetProductById(int id, CancellationToken token = default)
+        {
+            var product = await productService.GetProductByIdAsync(id, token);
+            var result = ToActionResult(product);
+            return result;
         }
     }
 }
