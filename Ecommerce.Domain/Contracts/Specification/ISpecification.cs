@@ -14,8 +14,8 @@ namespace Ecommerce.Domain.Contracts.Specification
         public Expression<Func<TEntity, bool>>  Criteria { get; }
         public Expression<Func<TEntity, object>> OrderBy { get; }
         public Expression<Func<TEntity, object>> OrderByDecending { get; }
-        int Skip { get; }
-        int Take { get; }
-        bool IsPagingEnabled { get; }
+        public int Skip { get; }
+        public int Take { get; }
+        public bool IsPagingEnabled { get; }
     }
 }

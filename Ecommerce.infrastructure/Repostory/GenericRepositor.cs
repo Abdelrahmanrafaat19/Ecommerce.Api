@@ -19,6 +19,11 @@ namespace Ecommerce.infrastructure.Repostory
             context.Set<TEntity>().AddAsync(entity, Ct);
         }
 
+        public Task<int> CountOfItemAsync(ISpecification<TEntity, Tkey> specifications, CancellationToken Ct)
+        {
+            return SpecificationEvaluator.GetQueryable<TEntity, Tkey>(context.Set<TEntity>(), specifications).CountAsync();
+        }
+
         public void DeleteAsync(TEntity entity, CancellationToken Ct)
         {
            context.Set<TEntity>().Remove(entity);

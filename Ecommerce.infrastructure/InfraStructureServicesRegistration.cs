@@ -8,6 +8,7 @@ using Ecommerce.infrastructure.seeding;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,7 +24,15 @@ namespace Ecommerce.infrastructure
             services.AddDbContext<StoreDbContext>(opetion => opetion.UseSqlServer(configuration.GetConnectionString("DefaultConnection")).AddInterceptors(new SoftDeleteInspector()));
             services.AddScoped<IDataSeeder, CataLogDataSeeder>();
             services.AddScoped<IUniteWork, UniteOfWork>();
-            
+            services.AddSingleton<IConnectionMultiplexer>
+                (
+                 Config =>
+                 {
+                     return ConnectionMultiplexer.Connect(configuration: configuration.GetConnectionString("RedisConnetion")!);
+                 }
+                );
+            services.AddScoped<IBasketItem, BasketITem>();
+
             return services; 
              
         }

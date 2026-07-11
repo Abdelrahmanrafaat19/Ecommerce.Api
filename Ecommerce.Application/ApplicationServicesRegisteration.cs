@@ -11,7 +11,9 @@ namespace Ecommerce.Application
         public static IServiceCollection AddApplicationServiceRegistration(this IServiceCollection services)
         {
             services.AddAutoMapper(option => option.AddProfile(new ProductProfile()),typeof(ApplicationServicesRegisteration).Assembly);
+            services.AddAutoMapper(option => option.AddProfile(new CustomerBasketProfile()),typeof(ApplicationServicesRegisteration).Assembly);
             services.AddScoped<IProductService, ProductServices>();
+            services.AddScoped<IBasketItemService, BasketItemService>();
             return services;
         }
     }

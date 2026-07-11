@@ -1,4 +1,6 @@
-﻿using Ecommerce.Application.contracts;
+﻿using Ecommerce.Application.BaseSpecifications;
+using Ecommerce.Application.common.Results;
+using Ecommerce.Application.contracts;
 using Ecommerce.Application.Dtos.ProductDtos;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -9,10 +11,12 @@ namespace Ecommerce.Api.Controller
     [ApiController]
     public class ProductController(IProductService productService) : ApiBaseController
     {
-        public async Task<ActionResult<IReadOnlyList<ProductDtos>>> GetAllProducts(int? typeId,int? brandId,string? nameOfProduct ,CancellationToken token = default)
+        [HttpGet]
+        public async Task<ActionResult<PaginationResult<ProductDtos>>> GetAllProducts([FromQuery] int? typeId, [FromQuery] int? brandId,string? nameOfProduct , [FromQuery] ProductSortOprtions sort ,int pageSize, [FromQuery] int pageIndex, [FromQuery] bool IsPagination ,CancellationToken token = default)
         {
-            var product = await productService.GetAllProductAsync(typeId,brandId, nameOfProduct, token);
-            var result = ToActionResult(product);
+            var product = await productService.GetAllProductAsync(typeId: typeId,brandId: brandId,nameOfProduct: nameOfProduct,sort: sort,pageIndex: pageIndex,pageSize: pageSize,IsPagination, token);
+            var result = ToActionResult
+                (product);
             return result;
 
         }
@@ -33,7 +37,7 @@ namespace Ecommerce.Api.Controller
 
         }
         [HttpGet("{id}")]
-        public async Task<ActionResult<ProductDtos>> GetProductById(int id, CancellationToken token = default)
+        public async Task<ActionResult<ProductDtos>> GetProductById([FromQuery] int id, CancellationToken token = default)
         {
             var product = await productService.GetProductByIdAsync(id, token);
             var result = ToActionResult(product);

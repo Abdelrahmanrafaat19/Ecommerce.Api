@@ -18,6 +18,10 @@ namespace Ecommerce.infrastructure.Repostory
             ISpecification<TEntity, Tkey> specifications) where TEntity : BaseEntity<Tkey>
         {
             var query = inputQuery;
+            if (specifications.Criteria is not null)
+            {
+                query = query.Where(specifications.Criteria);
+            }
 
             if (specifications.Includes.Count()>0)
             {
@@ -25,11 +29,19 @@ namespace Ecommerce.infrastructure.Repostory
 
             }
 
-            if(specifications.Criteria is not null)
+            if(specifications.OrderBy is not null)
             {
-                query=query.Where(specifications.Criteria);
+                query=query.OrderBy(specifications.OrderBy);
+            }else if(specifications.OrderByDecending is not null)
+            {
+                query=query.OrderByDescending(specifications.OrderByDecending);
             }
-            
+
+            if (specifications.IsPagingEnabled)
+            {
+                query=query.Skip(specifications.Skip).Take(specifications.Take);
+
+            }
             return query;
         }
     }

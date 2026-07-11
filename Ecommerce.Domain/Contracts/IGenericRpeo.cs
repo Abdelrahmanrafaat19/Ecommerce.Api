@@ -18,6 +18,7 @@ namespace Ecommerce.Domain.Contracts
         void DeleteAsync(TEntity entity, CancellationToken Ct);
         Task<IReadOnlyList<TEntity>> GetAllSpecificterAsync(ISpecification<TEntity,TKey> specifications,CancellationToken Ct);
         Task<TEntity> GetByIdSpecification(ISpecification<TEntity, TKey> specifications, CancellationToken Ct);
+        Task<int> CountOfItemAsync(ISpecification<TEntity, TKey> specifications, CancellationToken Ct);
 
     }
 }

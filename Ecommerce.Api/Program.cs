@@ -3,11 +3,8 @@ using Ecommerce.Api.Extension;
 using Ecommerce.Application;
 using Ecommerce.Application.Profiles;
 using Ecommerce.infrastructure;
-using Ecommerce.infrastructure.Data;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
-using System.Net.NetworkInformation;
-using System.Threading.Tasks;
+
 
 namespace Ecommerce.Api
 {

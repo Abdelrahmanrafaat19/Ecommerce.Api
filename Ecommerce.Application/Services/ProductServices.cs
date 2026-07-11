@@ -30,15 +30,27 @@ namespace Ecommerce.Application.Services
             throw new NotImplementedException();
         }
 
-        public async Task<Result<IReadOnlyList<ProductDtos>>> GetAllProductAsync(int? typeId,int? brandId,string? nameOfProduct,CancellationToken cancelToken = default)
+        public async Task<Result<PaginationResult<ProductDtos>>> GetAllProductAsync(int? typeId,int? brandId,string? nameOfProduct,ProductSortOprtions sort,int pageIndex,int pageSize,bool isPagination
+            ,CancellationToken cancelToken = default)
         {
-            var spacificat = new ProductSpecification(typeId:typeId,brandId:brandId,nameOfProduct:nameOfProduct);
-
+            var spacificat = new ProductSpecification(
+                typeId:typeId,
+                brandId:brandId,
+                nameOfProduct:nameOfProduct,
+                productSortOption:sort,
+                pageSize:pageSize,
+                pageIndex:pageIndex,
+                IsPagination:isPagination
+                );
+            var countSpacification = new ProductCountSpaCification(typeId,brandId,nameOfProduct);
+            var countData = await _unitwork.GetRepositor<Product, int>().CountOfItemAsync(countSpacification, cancelToken);
             var products = await _unitwork.GetRepositor<Product,int>().GetAllSpecificterAsync(spacificat, cancelToken);
-            var mappedProducts= _mapper.Map< IReadOnlyList<ProductDtos>>(products);
-            return Result<IReadOnlyList<ProductDtos>>.Success(mappedProducts);
+            var mappedProducts= _mapper.Map<IReadOnlyList<ProductDtos>>(products);
+            var Data = new PaginationResult<ProductDtos>(pageSize, pageIndex,countData, mappedProducts);
+            return Result<PaginationResult<ProductDtos>>.Success(Data);
         }
 
+      
 
         public async Task<Result<IReadOnlyList<BrandDtos>>> GetAllProductBrandsAsync(CancellationToken cancelToken = default)
         {
@@ -50,7 +62,7 @@ namespace Ecommerce.Application.Services
         public async Task<Result<IReadOnlyList<TypeDtos>>> GetAllProductTypesAsync(CancellationToken cancelToken = default)
         {
             var types = await _unitwork.GetRepositor<ProductType, int>().GetAllAsync(cancelToken);
-            var mappedTypes= _mapper.Map<IReadOnlyList<TypeDtos>>(types);
+            var mappedTypes= _mapper.Map< IReadOnlyList<ProductType>, IReadOnlyList<TypeDtos>>(types);
             return Result<IReadOnlyList<TypeDtos>>.Success(mappedTypes);
         }
 
