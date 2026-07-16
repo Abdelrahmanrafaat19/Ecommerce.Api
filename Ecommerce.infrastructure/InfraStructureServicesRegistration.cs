@@ -3,9 +3,11 @@ using Ecommerce.Application.Services;
 using Ecommerce.Domain.Contracts;
 using Ecommerce.infrastructure.Data;
 using Ecommerce.infrastructure.Identity.Data;
+using Ecommerce.infrastructure.Identity.Entity;
 using Ecommerce.infrastructure.Inspectors;
 using Ecommerce.infrastructure.Repostory;
 using Ecommerce.infrastructure.seeding;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -24,8 +26,12 @@ namespace Ecommerce.infrastructure
         {
             services.AddDbContext<StoreDbContext>(opetion => opetion.UseSqlServer(configuration.GetConnectionString("DefaultConnection")).AddInterceptors(new SoftDeleteInspector()));
             services.AddDbContext<DbIdentityContext>(option => option.UseSqlServer(configuration.GetConnectionString("IdentyConnection")));
-            services.AddScoped<IDataSeeder, CataLogDataSeeder>();
+            services.AddKeyedScoped<IDataSeeder, CataLogDataSeeder>("CataLog");
+            services.AddKeyedScoped<IDataSeeder, IdentityDataSeeder>("Identity");
             services.AddScoped<IUniteWork, UniteOfWork>();
+            services.AddIdentityCore<ApplicationUser>()
+                .AddRoles<IdentityRole>()
+                .AddEntityFrameworkStores<DbIdentityContext>();
             services.AddSingleton<IConnectionMultiplexer>
                 (
                  Config =>
@@ -34,6 +40,7 @@ namespace Ecommerce.infrastructure
                  }
                 );
             services.AddScoped<IBasketItem, BasketITem>();
+            services.AddSingleton<ICachedData, CachedData>();
 
             return services; 
              

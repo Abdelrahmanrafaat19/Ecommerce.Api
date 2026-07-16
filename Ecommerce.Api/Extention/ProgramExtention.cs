@@ -27,6 +27,8 @@
 //}
 using Ecommerce.Domain.Contracts;
 using Ecommerce.infrastructure.Data;
+using Ecommerce.infrastructure.Identity.Data;
+using Ecommerce.infrastructure.seeding;
 using Microsoft.EntityFrameworkCore;
 
 namespace Ecommerce.Api.Extension
@@ -44,9 +46,13 @@ namespace Ecommerce.Api.Extension
                 scope.ServiceProvider
                     .GetRequiredService<StoreDbContext>();
 
-            var dataSeeder =
+            var catalogDataSeeder =
+      scope.ServiceProvider
+          .GetRequiredKeyedService<IDataSeeder>("CataLog");
+
+            var identityDataSeeder =
                 scope.ServiceProvider
-                    .GetRequiredService<IDataSeeder>();
+                    .GetRequiredKeyedService<IDataSeeder>("Identity");
 
             var logger =
                 scope.ServiceProvider
@@ -80,8 +86,10 @@ namespace Ecommerce.Api.Extension
                 logger.LogInformation(
                     "Starting database seeding...");
 
-                await dataSeeder.SeedDataAsync(
+                await catalogDataSeeder.SeedDataAsync(
                     cancellationToken);
+                await identityDataSeeder.SeedDataAsync(
+                   cancellationToken);
 
                 logger.LogInformation(
                     "Database seeding completed successfully.");
