@@ -9,6 +9,7 @@ namespace Ecommerce.Domain.Contracts
     public interface ICachedData
     {
         Task<string?> GetCachedData(string Id, CancellationToken ct = default);
+       
         Task SetCachedData(string Id,string value,TimeSpan ? liveTime, CancellationToken ct = default);
     }
 }

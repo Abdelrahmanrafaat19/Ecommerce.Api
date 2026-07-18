@@ -12,12 +12,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using StackExchange.Redis;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace Ecommerce.infrastructure
 {
     public static class InfraStructureServicesRegistration
@@ -40,6 +34,7 @@ namespace Ecommerce.infrastructure
                  }
                 );
             services.AddScoped<IBasketItem, BasketITem>();
+            services.AddScoped<IIdentityService, IdentityService>();
             services.AddSingleton<ICachedData, CachedData>();
 
             return services; 

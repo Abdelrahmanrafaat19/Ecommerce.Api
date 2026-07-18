@@ -1,4 +1,5 @@
-﻿using Ecommerce.Application.BaseSpecifications;
+﻿using Ecommerce.Api.Attrbuite;
+using Ecommerce.Application.BaseSpecifications;
 using Ecommerce.Application.common.Results;
 using Ecommerce.Application.contracts;
 using Ecommerce.Application.Dtos.ProductDtos;
@@ -12,6 +13,7 @@ namespace Ecommerce.Api.Controller
     public class ProductController(IProductService productService) : ApiBaseController
     {
         [HttpGet]
+        [ApplicationCacheData]
         public async Task<ActionResult<PaginationResult<ProductDtos>>> GetAllProducts([FromQuery] int? typeId, [FromQuery] int? brandId,string? nameOfProduct , [FromQuery] ProductSortOprtions sort ,int pageSize, [FromQuery] int pageIndex, [FromQuery] bool IsPagination ,CancellationToken token = default)
         {
             var product = await productService.GetAllProductAsync(typeId: typeId,brandId: brandId,nameOfProduct: nameOfProduct,sort: sort,pageIndex: pageIndex,pageSize: pageSize,IsPagination, token);

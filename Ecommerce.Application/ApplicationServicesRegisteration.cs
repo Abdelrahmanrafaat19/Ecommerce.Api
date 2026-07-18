@@ -14,6 +14,8 @@ namespace Ecommerce.Application
             services.AddAutoMapper(option => option.AddProfile(new CustomerBasketProfile()),typeof(ApplicationServicesRegisteration).Assembly);
             services.AddScoped<IProductService, ProductServices>();
             services.AddScoped<IBasketItemService, BasketItemService>();
+            services.AddScoped<IAuthenticationService, AuthenticationService>();
+            services.AddSingleton<ICachedDataService, CachedDataService>();
             return services;
         }
     }
