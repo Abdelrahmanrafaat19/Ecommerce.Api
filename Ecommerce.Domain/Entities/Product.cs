@@ -1,6 +1,7 @@
 ﻿using Ecommerce.Domain.Contracts;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
@@ -10,7 +11,7 @@ namespace Ecommerce.Domain.Entities
 {
     public class Product : BaseEntity<int> , ISoftDeletable
     {
-        
+        [Required]
         public string Name { get; set; } = default!;
         public string? Description { get; set; } 
         public decimal Price { get; set; }

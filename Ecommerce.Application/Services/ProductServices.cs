@@ -20,9 +20,17 @@ namespace Ecommerce.Application.Services
             _unitwork = unitwork;
             _mapper = mapper;
         }
-        public void AddProductAsync(ProductDtos product, CancellationToken cancelToken = default)
+        public async Task<Result<ProductDtos>> AddProductAsync(ProductDtos product, CancellationToken cancelToken = default)
         {
-            throw new NotImplementedException();
+            var productMapped =  _mapper.Map<Product>(product);
+            _unitwork.GetRepositor<Product, int>().AddAsync(productMapped,cancelToken);
+            var result =await _unitwork.SaveChangesAsync(cancelToken);
+            if (result <= 0)
+            {
+                return Result<ProductDtos>.Failure(new Error("400", "product not add", ErrorType.Forbidden));
+            }
+
+            return Result<ProductDtos>.Success(product);
         }
 
         public void DeleteProductAsync(int id, CancellationToken cancelToken = default)

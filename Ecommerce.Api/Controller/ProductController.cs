@@ -45,6 +45,12 @@ namespace Ecommerce.Api.Controller
             var result = ToActionResult(product);
             return result;
         }
+
+        [HttpPost]
+        public async Task<ActionResult<ProductDtos>> AddProduct([FromBody] ProductDtos  product,CancellationToken token = default)
+        {
+            return ToActionResult(await productService.AddProductAsync(product, token));
+        }
     }
 }
  

@@ -3,6 +3,7 @@ using Ecommerce.Api.Extension;
 using Ecommerce.Application;
 using Ecommerce.Application.Profiles;
 using Ecommerce.infrastructure;
+using Ecommerce.infrastructure.Identity.JwtTokenCreator;
 using Microsoft.Extensions.FileProviders;
 
 
@@ -22,6 +23,8 @@ namespace Ecommerce.Api
             builder.Services.AddInFrastructureService(builder.Configuration);
             builder.Services.AddApplicationServiceRegistration();
             builder.Services.Configure<UrlSetting>(builder.Configuration.GetSection("UrlSetting"));
+            builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
+
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
