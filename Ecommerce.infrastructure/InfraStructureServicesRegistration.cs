@@ -37,13 +37,16 @@ namespace Ecommerce.infrastructure
                      return ConnectionMultiplexer.Connect(configuration: configuration.GetConnectionString("RedisConnetion")!);
                  }
                 );
+            services.Configure<JwtSettings>(configuration.GetSection("JwtSettings"));
             services.AddScoped<IBasketItem, BasketITem>();
             services.AddScoped<IIdentityService, IdentityService>();
+           
             services.AddSingleton<ICachedData, CachedData>();
+            services.AddScoped<IJwtToken, JwtTokenCreator>();
             var jwtSettings = configuration
-    .GetSection("JwtSettings")
-    .Get<JwtSettings>()
-    ?? throw new InvalidOperationException("JWT Settings are missing.");
+                                                .GetSection("JwtSettings")
+                                                .Get<JwtSettings>()
+                                                ?? throw new InvalidOperationException("JWT Settings are missing.");
             services
            .AddAuthentication(options =>
            {

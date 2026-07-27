@@ -44,6 +44,7 @@ namespace Ecommerce.Api
             );
             app.UseHttpsRedirection();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
 

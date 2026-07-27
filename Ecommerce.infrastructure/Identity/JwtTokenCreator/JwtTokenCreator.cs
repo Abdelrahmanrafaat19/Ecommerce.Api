@@ -1,22 +1,18 @@
 ﻿using Ecommerce.Application.contracts;
 using Ecommerce.infrastructure.Identity.Entity;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using Newtonsoft.Json.Linq;
-using System;
-using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
-using System.Linq;
 using System.Security.Claims;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace Ecommerce.infrastructure.Identity.JwtTokenCreator
 {
-    public class JwtTokenCreator(UserManager<ApplicationUser> user,JwtSettings jwtSettings) : IJwtToken
+    public class JwtTokenCreator(UserManager<ApplicationUser> user,IOptions<JwtSettings> jwtSettings) : IJwtToken
     {
         private readonly UserManager<ApplicationUser> _user = user;
-        private readonly JwtSettings _jwtSettings = jwtSettings;
+        private readonly IOptions<JwtSettings> _jwtSettings = jwtSettings;
 
         public string CreateToken(string email, string userName, string id,IReadOnlyList<string> Roles, CancellationToken cancellationToken)
         {
@@ -30,17 +26,17 @@ namespace Ecommerce.infrastructure.Identity.JwtTokenCreator
             Claims.AddRange(Roles.Select(role => new Claim(ClaimTypes.Role, role)));
             #endregion
             #region Credentials Certificate
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Key));
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Value.Key));
             var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
             #endregion
 
 
             var token = new JwtSecurityToken
                 (
-                        issuer: _jwtSettings.Issuer,
-                        audience: _jwtSettings.Audience,
+                        issuer: _jwtSettings.Value.Issuer,
+                        audience: _jwtSettings.Value.Audience,
                         claims: Claims,
-                        expires: DateTime.UtcNow.AddMinutes(_jwtSettings.DurationInMinutes),
+                        expires: DateTime.UtcNow.AddMinutes(_jwtSettings.Value.DurationInMinutes),
                         signingCredentials: credentials
                   );
 

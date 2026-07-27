@@ -16,6 +16,7 @@ namespace Ecommerce.Application
             services.AddScoped<IBasketItemService, BasketItemService>();
             services.AddScoped<IAuthenticationService, AuthenticationService>();
             services.AddSingleton<ICachedDataService, CachedDataService>();
+
             return services;
         }
     }
