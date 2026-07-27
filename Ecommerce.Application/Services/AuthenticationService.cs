@@ -37,6 +37,12 @@ namespace Ecommerce.Application.Services
 
         }
 
+        public async Task<Result<AddressDto>> GetUserAddress(string email, CancellationToken ct = default)
+        {
+            var userAddress=await _identityService.GetUserAddress(email, ct);
+            return userAddress;
+        }
+
         public async Task<Result<UserDtos>> Login(LoginDto loginDto, CancellationToken ct = default)
         {
             var user = await _identityService.FindUserByEmail(loginDto.Email, ct);
@@ -85,6 +91,11 @@ namespace Ecommerce.Application.Services
 
 
 
+        }
+
+        public async Task<Result<AddressDto>> UpSertUserAddress(string email, AddressDto addressDto, CancellationToken ct = default)
+        {
+            return await _identityService.UpSertUserAddress(email, addressDto, ct);
         }
     }
 }

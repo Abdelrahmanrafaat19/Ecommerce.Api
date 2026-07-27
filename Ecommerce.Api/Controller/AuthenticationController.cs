@@ -43,5 +43,20 @@ namespace Ecommerce.Api.Controller
             return ToActionResult(await _authenticationService.GetCurrentUser(email));
 
         }
+        [Authorize]
+        [HttpPost("GetUserAddress")]
+        public async Task<ActionResult<AddressDto>> GetUserAddress()
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email) ?? throw new UnauthorizedAccessException("No Email Found");
+            return ToActionResult(await _authenticationService.GetUserAddress(email));
+
+        }
+        [Authorize]
+        [HttpPost("UpdateOrCreateAddress")]
+        public async Task<ActionResult<AddressDto>> GetUserAddress([FromBody] AddressDto addressDto)
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email) ?? throw new UnauthorizedAccessException("No Email Found");
+            return ToActionResult(await _authenticationService.UpSertUserAddress(email, addressDto));
+        }
     }
 }

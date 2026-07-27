@@ -5,8 +5,10 @@ using Ecommerce.Application.contracts;
 using Ecommerce.Application.Dtos.AutenticationDtos;
 using Ecommerce.infrastructure.Identity.Entity;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -91,6 +93,22 @@ namespace Ecommerce.infrastructure.Repostory
                  );
         }
 
+        public async Task<Result<AddressDto>> GetUserAddress(string email, CancellationToken ct)
+        {
+            var  user = await _user.Users.Include(user=>user.UserAddress).FirstOrDefaultAsync(user=>user.Email == email);
+            if (user?.UserAddress is null)
+                return Result<AddressDto>.Failure(new Error("404", "Address not found", ErrorType.NotFound));
+            return Result<AddressDto>.Success(
+               new AddressDto()
+               {
+                   FirstName = user.UserAddress.FirstName,
+                   LastName = user.UserAddress.LastName,
+                   City = user.UserAddress.City,
+                   Street= user.UserAddress.Street
+               });
+
+        }
+
         public async Task<Result<IReadOnlyList<string>>> GetUserRolesByEmailAsync(string email)
         {
             if (string.IsNullOrWhiteSpace(email))
@@ -125,6 +143,38 @@ namespace Ecommerce.infrastructure.Repostory
 
             return Result<IReadOnlyList<string>>.Success(
                 roles.ToList());
+        }
+
+        public async Task<Result<AddressDto>> UpSertUserAddress(string email, AddressDto addressDto, CancellationToken ct)
+        {
+            var user = await _user.Users.Include(user => user.UserAddress).FirstOrDefaultAsync(user => user.Email == email);
+            if (user?.UserAddress is null)
+            {
+                user.UserAddress = new Address()
+                {
+                    FirstName = addressDto.FirstName,
+                    LastName = addressDto.LastName,
+                    Street = addressDto.Street,
+                    City = addressDto.City,
+                };
+
+            }
+            else
+            {
+                user.UserAddress.FirstName = addressDto.FirstName;
+                user.UserAddress.LastName = addressDto.LastName;
+                user.UserAddress.Street = addressDto.Street;
+                user.UserAddress.City = addressDto.City;
+            }
+          var result =await  _user.UpdateAsync(user);
+            if (!result.Succeeded)
+            {
+                var discription = string.Join(",", result.Errors.Select(error => error.Description));
+                var ree= result.Errors.First();
+                return Result<AddressDto>.Failure(new Error($"{ree.Code}", discription, ErrorType.Failure));
+
+            }
+            return Result<AddressDto>.Success(addressDto);
         }
     }
 }
