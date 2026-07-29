@@ -23,5 +23,7 @@ namespace Ecommerce.infrastructure.Data
          public DbSet<Product> Products { get; set; } = default!;
          public DbSet<Brand> Brands { get; set; } = default!;
          public DbSet<ProductType> Types { get; set; } = default!;
+         public DbSet<Order> Orders { get; set; }
+         public DbSet<DeliveryMethod> DeliveryMethods { get; set; }
     }
 }

@@ -10,7 +10,7 @@ namespace Ecommerce.Application.Dtos.BasketItemDto
     public class CustomerBasketDto
     {
         public string Id { get; set; }
-        public ICollection<BasketItemDto> Items { get; set; }
+        public ICollection<BasketItemDto> Items { get; set; } = default!;
     }
   
 }
