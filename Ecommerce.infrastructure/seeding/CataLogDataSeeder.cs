@@ -28,6 +28,7 @@ namespace Ecommerce.infrastructure.seeding
                 await SeedBrandsAsync(ct);
                 await SeedTypesAsync(ct);
                 await SeedProductsAsync(ct);
+                await SeedDeliveryMethodAsync(ct);
                 
 
                 Logger.LogInformation("Data seeding completed successfully.");
@@ -61,6 +62,28 @@ namespace Ecommerce.infrastructure.seeding
             await DbContext.SaveChangesAsync(ct);
 
             Logger.LogInformation("Seeded {Count} brands.", brands.Count);
+        }
+        private async Task SeedDeliveryMethodAsync(CancellationToken ct)
+        {
+            if (await DbContext.DeliveryMethods.AnyAsync(ct))
+            {
+                Logger.LogInformation("Delivery Method already seeded. Skipping.");
+                return;
+            }
+
+            var filePath = Path.Combine(AppContext.BaseDirectory, "seeding", "delivery.json");
+            var deliveyMethod = await ReadJsonFileAsync<List<DeliveryMethod>>(filePath, ct);
+
+            if (deliveyMethod is null || deliveyMethod.Count == 0)
+            {
+                Logger.LogWarning("No brands found in brands.json.");
+                return;
+            }
+
+            await DbContext.DeliveryMethods.AddRangeAsync(deliveyMethod, ct);
+            await DbContext.SaveChangesAsync(ct);
+
+            Logger.LogInformation("Seeded {Count} brands.", deliveyMethod.Count);
         }
 
         // ─── Types ────────────────────────────────────────────────

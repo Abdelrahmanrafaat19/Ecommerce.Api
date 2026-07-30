@@ -8,12 +8,16 @@
 
   <ItemGroup>
     <None Remove="seeding\brands.json" />
+    <None Remove="seeding\delivery.json" />
     <None Remove="seeding\products.json" />
     <None Remove="seeding\types.json" />
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="seeding\brands.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="seeding\delivery.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="seeding\products.json">
